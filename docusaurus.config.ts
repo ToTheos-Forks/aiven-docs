@@ -4,6 +4,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+const baseUrl = process.env.BASEURL || '/docs/';
+const llmsTxtUrl = `${baseUrl.replace(/\/$/, '')}/llms.txt`;
+
 const config: Config = {
   // Testing faster build
   future: {},
@@ -11,7 +14,7 @@ const config: Config = {
   tagline: 'Your AI-ready Open Source Data Platform',
   favicon: 'images/favicon.ico',
   url: 'https://aiven.io/',
-  baseUrl: process.env.BASEURL || '/docs/',
+  baseUrl,
   organizationName: 'Aiven',
   projectName: 'docs',
   onBrokenLinks: 'throw',
@@ -31,6 +34,14 @@ const config: Config = {
       attributes: {
         name: 'zd-site-verification',
         content: '1tsz6w2s2we597lbplg9ou',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'alternate',
+        type: 'text/plain',
+        href: llmsTxtUrl,
       },
     },
   ],
